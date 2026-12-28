@@ -1,3 +1,8 @@
+# Jacob's custom build
+## Applied patches
+- Wayland IPC
+- Unclutter
+
 # dwl - dwm for Wayland
 
 Join us on our [Discord server]  
