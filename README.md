@@ -2,6 +2,7 @@
 ## Applied patches
 - Wayland IPC
 - Unclutter
+- Vanitygaps
 
 # dwl - dwm for Wayland
 
