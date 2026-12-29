@@ -1,8 +1,21 @@
-# Jacob's custom build
+# Jacob's custom build - v0.9
 ## Applied patches
 - Wayland IPC
 - Unclutter
 - Vanitygaps
+- Named scratchpads
+- Sticky
+- Swallow
+- Bottomstack (bstack layout)
+- Dwindle (layout)
+- Decklayout
+- Centeredmaster (layout)
+- Shiftview
+- Stacker
+- Shifttag
+
+## Differences
+Currently, empty tags do not hide - this is to do with somebar
 
 # dwl - dwm for Wayland
 
