@@ -198,12 +198,12 @@ static const Key keys[] = {
 	{ MODKEY|WLR_MODIFIER_SHIFT,		    XKB_KEY_semicolon,   shifttag,         { .i = 1 } },
 	{ MODKEY,			                    XKB_KEY_apostrophe,  togglescratch,    {.ui = 1} }, // need to review this, not sure what the DWL equivalent is?
 	/* { MODKEY|WLR_MODIFIER_SHIFT,		    XKB_KEY_apostrophe,  spawn,            SHCMD("") }, */
-	{ MODKEY|WLR_MODIFIER_SHIFT,		    XKB_KEY_apostrophe,  togglesmartgaps,  {0} },
+	//{ MODKEY|WLR_MODIFIER_SHIFT,		    XKB_KEY_apostrophe,  togglesmartgaps,  {0} }, // no such function in the DWL vanitygaps patch. I could maybe implement it. Jacob Eva dec 2026
 	{ MODKEY|WLR_MODIFIER_SHIFT,		    XKB_KEY_Return,      togglescratch,    {.v = scratchpadcmd } },
 
-	{ MODKEY,			                    XKB_KEY_z,           incrgaps,         {.i = +3 } },
+	{ MODKEY,			                    XKB_KEY_z,           incgaps,         {.i = +3 } },
 	/* { MODKEY|WLR_MODIFIER_SHIFT,		    XKB_KEY_z,           spawn,            SHCMD("") }, */
-	{ MODKEY,			                    XKB_KEY_x,           incrgaps,         {.i = -3 } },
+	{ MODKEY,			                    XKB_KEY_x,           incgaps,         {.i = -3 } },
 	/* { MODKEY|WLR_MODIFIER_SHIFT,		    XKB_KEY_x,           spawn,            SHCMD("") }, */
 	{ MODKEY,			                    XKB_KEY_c,           spawn,            {.v = (const char*[]){ TERMINAL, "-e", "profanity", NULL } } },
 	/* { MODKEY|WLR_MODIFIER_SHIFT,		    XKB_KEY_c,           spawn,            SHCMD("") }, */
@@ -234,7 +234,7 @@ static const Key keys[] = {
  	{ MODKEY,				XKB_KEY_F2,         spawn,                  {.v = (const char*[]){ "tutorialvids", NULL } } },
  	{ MODKEY,				XKB_KEY_F3,         spawn,                  {.v = (const char*[]){ "displayselect", NULL } } },
  	{ MODKEY,				XKB_KEY_F4,         spawn,                  SHCMD(TERMINAL " -e pulsemixer; kill -44 $(pidof dwmblocks)") },
- 	{ MODKEY,				XKB_KEY_F5,         xrdb,                   {.v = NULL } },
+ 	//{ MODKEY,				XKB_KEY_F5,         xrdb,                   {.v = NULL } }, // we don't have xresources on wayland. Maybe there's an alternative? Jacob Eva dec 2026
  	{ MODKEY,				XKB_KEY_F6,         spawn,                  {.v = (const char*[]){ "torwrap", NULL } } },
  	{ MODKEY,				XKB_KEY_F7,         spawn,                  {.v = (const char*[]){ "td-toggle", NULL } } },
  	{ MODKEY,				XKB_KEY_F8,         spawn,                  {.v = (const char*[]){ "mailsync", NULL } } },
