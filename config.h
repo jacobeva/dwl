@@ -46,7 +46,7 @@ static const Layout layouts[] = {
 	{ "[]=",	tile },	                /* Default: Master on left, slaves on right */
 	{ "TTT",	bstack },               /* Master on top, slaves on bottom */
 
-	{ "[@]",	spiral },               /* Fibonacci spiral */
+//	{ "[@]",	spiral },               /* Fibonacci spiral - no patch available for DWL */ 
 	{ "[\\]",	dwindle },              /* Decreasing in size right and leftward */
 
 	{ "[D]",	deck },	                /* Master on left, slaves in monocle-like mode on right */
@@ -164,7 +164,7 @@ static const Key keys[] = {
 	{ MODKEY|WLR_MODIFIER_SHIFT,		    XKB_KEY_r,           spawn,            {.v = (const char*[]){ TERMINAL, "-e", "htop", NULL } } },
 	{ MODKEY,			                    XKB_KEY_t,           setlayout,        {.v = &layouts[0]} }, /* tile */
 	{ MODKEY|WLR_MODIFIER_SHIFT,		    XKB_KEY_t,           setlayout,        {.v = &layouts[1]} }, /* bstack */
-	{ MODKEY,			                    XKB_KEY_y,           setlayout,        {.v = &layouts[2]} }, /* spiral */
+	//{ MODKEY,			                    XKB_KEY_y,           setlayout,        {.v = &layouts[2]} }, /* spiral - no patch available for DWL */ 
 	{ MODKEY|WLR_MODIFIER_SHIFT,		    XKB_KEY_y,           setlayout,        {.v = &layouts[3]} }, /* dwindle */
 	{ MODKEY,			                    XKB_KEY_u,           setlayout,        {.v = &layouts[4]} }, /* deck */
 	{ MODKEY|WLR_MODIFIER_SHIFT,		    XKB_KEY_u,           setlayout,        {.v = &layouts[5]} }, /* monocle */
