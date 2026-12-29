@@ -42,10 +42,21 @@ static const Rule rules[] = {
 
 /* layout(s) */
 static const Layout layouts[] = {
-	/* symbol     arrange function */
-	{ "[]=",      tile },
-	{ "><>",      NULL },    /* no layout function means floating behavior */
-	{ "[M]",      monocle },
+   	/* symbol     arrange function */
+	{ "[]=",	tile },	                /* Default: Master on left, slaves on right */
+	{ "TTT",	bstack },               /* Master on top, slaves on bottom */
+
+	{ "[@]",	spiral },               /* Fibonacci spiral */
+	{ "[\\]",	dwindle },              /* Decreasing in size right and leftward */
+
+	{ "[D]",	deck },	                /* Master on left, slaves in monocle-like mode on right */
+	{ "[M]",	monocle },              /* All windows on top of eachother */
+
+	{ "|M|",	centeredmaster },               /* Master in middle, slaves on sides */
+	{ ">M>",	centeredfloatingmaster },       /* Same but master floats */
+
+	{ "><>",	NULL },	                /* no layout function means floating behavior */
+	{ NULL,		NULL },
 };
 
 /* monitors */
@@ -151,6 +162,14 @@ static const Key keys[] = {
 	{ MODKEY|WLR_MODIFIER_SHIFT,		    XKB_KEY_e,           spawn,            {.v = (const char*[]){ TERMINAL, "-e", "abook", NULL } } },
 	{ MODKEY,			                    XKB_KEY_r,           spawn,            {.v = (const char*[]){ TERMINAL, "-e", "lfub", NULL } } },
 	{ MODKEY|WLR_MODIFIER_SHIFT,		    XKB_KEY_r,           spawn,            {.v = (const char*[]){ TERMINAL, "-e", "htop", NULL } } },
+	{ MODKEY,			                    XKB_KEY_t,           setlayout,        {.v = &layouts[0]} }, /* tile */
+	{ MODKEY|WLR_MODIFIER_SHIFT,		    XKB_KEY_t,           setlayout,        {.v = &layouts[1]} }, /* bstack */
+	{ MODKEY,			                    XKB_KEY_y,           setlayout,        {.v = &layouts[2]} }, /* spiral */
+	{ MODKEY|WLR_MODIFIER_SHIFT,		    XKB_KEY_y,           setlayout,        {.v = &layouts[3]} }, /* dwindle */
+	{ MODKEY,			                    XKB_KEY_u,           setlayout,        {.v = &layouts[4]} }, /* deck */
+	{ MODKEY|WLR_MODIFIER_SHIFT,		    XKB_KEY_u,           setlayout,        {.v = &layouts[5]} }, /* monocle */
+	{ MODKEY,			                    XKB_KEY_i,           setlayout,        {.v = &layouts[6]} }, /* centeredmaster */
+	{ MODKEY|WLR_MODIFIER_SHIFT,		    XKB_KEY_i,           setlayout,        {.v = &layouts[7]} }, /* centeredfloatingmaster */
 	{ MODKEY, 			                    XKB_KEY_q,           killclient,       {0} },
 
 	{ MODKEY,			                    XKB_KEY_p,           spawn,            {.v = (const char*[]){ "mpc", "toggle", NULL } } },
@@ -168,7 +187,7 @@ static const Key keys[] = {
 	/* { MODKEY|WLR_MODIFIER_SHIFT,		    XKB_KEY_s,           spawn,            SHCMD("") }, */
 	{ MODKEY|WLR_MODIFIER_SHIFT,		    XKB_KEY_d,           spawn,            {.v = (const char*[]){ "passmenu", NULL } } },
 	{ MODKEY,			                    XKB_KEY_f,           togglefullscreen,    {0} },
-	{ MODKEY|WLR_MODIFIER_SHIFT,		    XKB_KEY_f,           setlayout,        {.v = &layouts[8]} },
+	//{ MODKEY|WLR_MODIFIER_SHIFT,		    XKB_KEY_f,           setlayout,        {.v = &layouts[8]} },
 	{ MODKEY,				                XKB_KEY_g,           shiftview,        { .i = -1 } },
 	{ MODKEY|WLR_MODIFIER_SHIFT,		    XKB_KEY_g,           shifttag,         { .i = -1 } },
 	{ MODKEY,				                XKB_KEY_h,           setmfact,         {.f = -0.05} },
@@ -176,10 +195,10 @@ static const Key keys[] = {
 	{ MODKEY,			                    XKB_KEY_l,           setmfact,         {.f = +0.05} },
 	{ MODKEY,			                    XKB_KEY_semicolon,   shiftview,        { .i = 1 } },
 	{ MODKEY|WLR_MODIFIER_SHIFT,		    XKB_KEY_semicolon,   shifttag,         { .i = 1 } },
-	{ MODKEY,			                    XKB_KEY_apostrophe,  togglescratch,    {.ui = 1} },
+	{ MODKEY,			                    XKB_KEY_apostrophe,  togglescratch,    {.ui = 1} }, // need to review this, not sure what the DWL equivalent is?
 	/* { MODKEY|WLR_MODIFIER_SHIFT,		    XKB_KEY_apostrophe,  spawn,            SHCMD("") }, */
 	{ MODKEY|WLR_MODIFIER_SHIFT,		    XKB_KEY_apostrophe,  togglesmartgaps,  {0} },
-	{ MODKEY|WLR_MODIFIER_SHIFT,		    XKB_KEY_Return,      togglescratch,    {.ui = 0} },
+	{ MODKEY|WLR_MODIFIER_SHIFT,		    XKB_KEY_Return,      togglescratch,    {.v = scratchpadcmd } },
 
 	{ MODKEY,			                    XKB_KEY_z,           incrgaps,         {.i = +3 } },
 	/* { MODKEY|WLR_MODIFIER_SHIFT,		    XKB_KEY_z,           spawn,            SHCMD("") }, */
@@ -268,9 +287,9 @@ static const Key keys[] = {
 	{ MODKEY,                    		XKB_KEY_l,          setmfact,         	    {.f = +0.05f} },
 	{ MODKEY,                    		XKB_KEY_Return,     zoom,             	    {0} },
 	{ MODKEY,                    		XKB_KEY_Tab,        view,             	    {0} },
-	{ MODKEY,                    		XKB_KEY_t,          setlayout,        	    {.v = &layouts[0]} },
-	{ MODKEY,                    		XKB_KEY_f,          setlayout,        	    {.v = &layouts[1]} },
-	{ MODKEY,                    		XKB_KEY_m,          setlayout,        	    {.v = &layouts[2]} },
+	//{ MODKEY,                    		XKB_KEY_t,          setlayout,        	    {.v = &layouts[0]} },
+	//{ MODKEY,                    		XKB_KEY_f,          setlayout,        	    {.v = &layouts[1]} },
+	//{ MODKEY,                    		XKB_KEY_m,          setlayout,        	    {.v = &layouts[2]} },
 	{ MODKEY,                    		XKB_KEY_space,      setlayout,        	    {0} },
 	{ MODKEY|WLR_MODIFIER_SHIFT, 		XKB_KEY_space,      togglefloating,   	    {0} },
 	{ MODKEY,                    		XKB_KEY_e,          togglefullscreen, 	    {0} },
