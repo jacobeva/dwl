@@ -208,7 +208,7 @@ static const Key keys[] = {
 	{ MODKEY,			                    XKB_KEY_c,           spawn,            {.v = (const char*[]){ TERMINAL, "-e", "profanity", NULL } } },
 	/* { MODKEY|WLR_MODIFIER_SHIFT,		    XKB_KEY_c,           spawn,            SHCMD("") }, */
 	/* V is automatically bound above B_KEYin STACKKEYS */
-	{ MODKEY,				                XKB_KEY_b,           togglebar,        {0} },
+	//{ MODKEY,				                XKB_KEY_b,           togglebar,        {0} },
 	/* { MODKEY|WLR_MODIFIER_SHIFT,		    XKB_KEY_b,           spawn,            SHCMD("") }, */
 	{ MODKEY,				                XKB_KEY_n,           spawn,            {.v = (const char*[]){ TERMINAL, "-e", "nvim", "-c", "VimwikiIndex", NULL } } },
 	{ MODKEY|WLR_MODIFIER_SHIFT,		    XKB_KEY_n,           spawn,            SHCMD(TERMINAL " -e newsboat ; pkill -RTMIN+6 dwmblocks") },
