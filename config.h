@@ -189,7 +189,7 @@ static const Key keys[] = {
 	{ MODKEY|WLR_MODIFIER_SHIFT,		    XKB_KEY_d,           spawn,            {.v = (const char*[]){ "passmenu", NULL } } },
 	{ MODKEY,			                    XKB_KEY_f,           togglefullscreen,    {0} },
 	//{ MODKEY|WLR_MODIFIER_SHIFT,		    XKB_KEY_f,           setlayout,        {.v = &layouts[8]} },
-	{ MODKEY,				                XKB_KEY_g,           shiftview,        { .i = -1 } }, I don't understand these lines to be honest, I've applied the patch but the function names are different in DWL. Jacob E dec 2026.
+	{ MODKEY,				                XKB_KEY_g,           shiftview,        { .i = -1 } },
 	{ MODKEY|WLR_MODIFIER_SHIFT,		    XKB_KEY_g,           shifttag,         { .i = -1 } },
 	{ MODKEY,				                XKB_KEY_h,           setmfact,         {.f = -0.05} },
 	/* J and K are automatically boundB_KEY above in STACKEYS */
