@@ -148,7 +148,7 @@ static const Key keys[] = {
 	/* modifier                             key                  function          argument */
 	{ MODKEY,                               XKB_KEY_d,           spawn,            {.v = (const char*[]) { "mew-run", NULL } } },
 	{ MODKEY|WLR_MODIFIER_SHIFT,            XKB_KEY_d,           spawn,            {.v = (const char*[]) { "passmenu", NULL } } },
-	{ MODKEY|WLR_MODIFIER_SHIFT,            XKB_KEY_Return,      spawn,            {.v = termcmd} },
+	{ MODKEY,                               XKB_KEY_Return,      spawn,            {.v = termcmd} },
 	{ MODKEY,                               XKB_KEY_grave,       spawn,            {.v = (const char*[]) { "dmenuunicode", NULL } } },
 	{ MODKEY,		         	            XKB_KEY_minus,       spawn,            SHCMD("wpctl set-volume @DEFAULT_AUDIO_SINK@ 5%-; kill -44 $(pidof dwmblocks)") },
 	{ MODKEY|WLR_MODIFIER_SHIFT,		    XKB_KEY_minus,       spawn,            SHCMD("wpctl set-volume @DEFAULT_AUDIO_SINK@ 15%-; kill -44 $(pidof dwmblocks)") },
