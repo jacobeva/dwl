@@ -11,6 +11,7 @@ static const int sloppyfocus               = 1;  /* focus follows mouse */
 static const int bypass_surface_visibility = 0;  /* 1 means idle inhibitors will disable idle tracking even if it's surface isn't visible  */
 static const int smartgaps                 = 0;  /* 1 means no outer gap when there is only one window */
 static const int monoclegaps               = 0;  /* 1 means outer gaps in monocle layout */
+static const int centeredmaster_always     = 0;  /* always center even if only 1 window */
 static const unsigned int borderpx         = 1;  /* border pixel of windows */
 static const unsigned int gappih           = 10; /* horiz inner gap between windows */
 static const unsigned int gappiv           = 10; /* vert inner gap between windows */
@@ -53,7 +54,7 @@ static const Layout layouts[] = {
 	{ "[M]",	monocle },              /* All windows on top of eachother */
 
 	{ "|M|",	centeredmaster },               /* Master in middle, slaves on sides */
-	{ ">M>",	centeredfloatingmaster },       /* Same but master floats */
+	//{ ">M>",	centeredfloatingmaster },       /* Same but master floats - no patch available for DWL */
 
 	{ "><>",	NULL },	                /* no layout function means floating behavior */
 	{ NULL,		NULL },
@@ -169,7 +170,7 @@ static const Key keys[] = {
 	{ MODKEY,			                    XKB_KEY_u,           setlayout,        {.v = &layouts[4]} }, /* deck */
 	{ MODKEY|WLR_MODIFIER_SHIFT,		    XKB_KEY_u,           setlayout,        {.v = &layouts[5]} }, /* monocle */
 	{ MODKEY,			                    XKB_KEY_i,           setlayout,        {.v = &layouts[6]} }, /* centeredmaster */
-	{ MODKEY|WLR_MODIFIER_SHIFT,		    XKB_KEY_i,           setlayout,        {.v = &layouts[7]} }, /* centeredfloatingmaster */
+	//{ MODKEY|WLR_MODIFIER_SHIFT,		    XKB_KEY_i,           setlayout,        {.v = &layouts[7]} }, /* centeredfloatingmaster */
 	{ MODKEY, 			                    XKB_KEY_q,           killclient,       {0} },
 
 	{ MODKEY,			                    XKB_KEY_p,           spawn,            {.v = (const char*[]){ "mpc", "toggle", NULL } } },
