@@ -189,7 +189,7 @@ static const Key keys[] = {
 	{ MODKEY|WLR_MODIFIER_SHIFT,		    XKB_KEY_d,           spawn,            {.v = (const char*[]){ "passmenu", NULL } } },
 	{ MODKEY,			                    XKB_KEY_f,           togglefullscreen,    {0} },
 	//{ MODKEY|WLR_MODIFIER_SHIFT,		    XKB_KEY_f,           setlayout,        {.v = &layouts[8]} },
-	{ MODKEY,				                XKB_KEY_g,           shiftview,        { .i = -1 } },
+	{ MODKEY,				                XKB_KEY_g,           shiftview,        { .i = -1 } }, I don't understand these lines to be honest, I've applied the patch but the function names are different in DWL. Jacob E dec 2026.
 	{ MODKEY|WLR_MODIFIER_SHIFT,		    XKB_KEY_g,           shifttag,         { .i = -1 } },
 	{ MODKEY,				                XKB_KEY_h,           setmfact,         {.f = -0.05} },
 	/* J and K are automatically boundB_KEY above in STACKEYS */
@@ -269,7 +269,7 @@ static const Key keys[] = {
 	{ 0, XKB_KEY_XF86Sleep,                             	    spawn,                  {.v = (const char*[]){ "sudo", "-A", "zzz", NULL } } },
 	{ 0, XKB_KEY_XF86WWW,                               	    spawn,                  {.v = (const char*[]){ BROWSER, NULL } } },
 	{ 0, XKB_KEY_XF86DOS,                               	    spawn,                  {.v = termcmd } },
-	{ 0, XKB_KEY_XF86ScreenSaver,                       	    spawn,                  SHCMD("slock & xset dpms force off; mpc pause; pauseallmpv") },
+	{ 0, XKB_KEY_XF86ScreenSaver,                       	    spawn,                  SHCMD("swaylock & xset dpms force off; mpc pause; pauseallmpv") },
 	{ 0, XKB_KEY_XF86TaskPane,                          	    spawn,                  {.v = (const char*[]){ TERMINAL, "-e", "htop", NULL } } },
 	{ 0, XKB_KEY_XF86Mail,                              	    spawn,                  SHCMD(TERMINAL " -e neomutt ; pkill -RTMIN+12 dwmblocks") },
 	{ 0, XKB_KEY_XF86MyComputer,                        	    spawn,                  {.v = (const char*[]){ TERMINAL, "-e",  "lfub",  "/", NULL } } },
@@ -282,6 +282,9 @@ static const Key keys[] = {
 	{ 0, XKB_KEY_XF86MonBrightnessDown,                 	    spawn,                  {.v = (const char*[]){ "xbacklight", "-dec", "15", NULL } } },
 	{ MODKEY,                    		XKB_KEY_j,          focusstack,       	    {.i = +1} },
 	{ MODKEY,                    		XKB_KEY_k,          focusstack,       	    {.i = -1} },
+    { MODKEY,                           XKB_KEY_j,          relativeswap,           {.i = +1} },
+    { MODKEY,                           XKB_KEY_k,          relativeswap,           {.i = -1} },
+    { MODKEY,                           XKB_KEY_v,          swapstack,              {.i = 0} }, // I think this line and the 4 above are correct but I'm not 100% sure...
 	{ MODKEY,                    		XKB_KEY_i,          incnmaster,       	    {.i = +1} },
 	{ MODKEY,                    		XKB_KEY_d,          incnmaster,       	    {.i = -1} },
 	{ MODKEY,                    		XKB_KEY_h,          setmfact,         	    {.f = -0.05f} },
