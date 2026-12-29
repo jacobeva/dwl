@@ -33,9 +33,10 @@ static float swallowborder = 1.0f; /* add this multiplied by borderpx to border 
 static int log_level = WLR_ERROR;
 
 static const Rule rules[] = {
-	/* app_id             title       tags mask     isfloating   isterm   noswallow   monitor */
-	{ "Gimp_EXAMPLE",     NULL,       0,            1,           1,       1,          -1 }, /* Start on currently visible tags floating, not tiled */
-	{ "firefox_EXAMPLE",  NULL,       1 << 8,       0,           0,       0,          -1 }, /* Start on ONLY tag "9" */
+	/* app_id             title       tags mask     isfloating   isterm   noswallow   monitor      scratchkey */
+	{ "Gimp_EXAMPLE",     NULL,       0,            1,           1,       1,          -1,          0}, /* Start on currently visible tags floating, not tiled */
+	{ "firefox_EXAMPLE",  NULL,       1 << 8,       0,           0,       0,          -1,          0}, /* Start on ONLY tag "9" */
+	{ NULL,               "scratchpad", 0,          1,           0,       1,          -1,          's' },
     /* default/example rule: can be changed but cannot be eliminated; at least one rule must exist */
 };
 
@@ -129,6 +130,7 @@ static const int cursor_timeout = 5;
 
 /* commands */
 static const char *termcmd[] = { TERMINAL, NULL };
+static const char *scratchpadcmd[] = { "s", "foot", "-T", "scratchpad", NULL };
 
 static const Key keys[] = {
 	/* modifier                             key                  function          argument */
@@ -136,77 +138,77 @@ static const Key keys[] = {
 	{ MODKEY|WLR_MODIFIER_SHIFT,            XKB_KEY_d,           spawn,            {.v = (const char*[]) { "passmenu", NULL } } },
 	{ MODKEY|WLR_MODIFIER_SHIFT,            XKB_KEY_Return,      spawn,            {.v = termcmd} },
 	{ MODKEY,                               XKB_KEY_grave,       spawn,            {.v = (const char*[]) { "dmenuunicode", NULL } } },
-	{ MODKEY,		         	XKB_KEY_minus,       spawn,            SHCMD("wpctl set-volume @DEFAULT_AUDIO_SINK@ 5%-; kill -44 $(pidof dwmblocks)") },
-	{ MODKEY|WLR_MODIFIER_SHIFT,		XKB_KEY_minus,       spawn,            SHCMD("wpctl set-volume @DEFAULT_AUDIO_SINK@ 15%-; kill -44 $(pidof dwmblocks)") },
-	{ MODKEY,			        XKB_KEY_equal,       spawn,            SHCMD("wpctl set-volume @DEFAULT_AUDIO_SINK@ 5%+; kill -44 $(pidof dwmblocks)") },
-	{ MODKEY|WLR_MODIFIER_SHIFT,		XKB_KEY_equal,       spawn,            SHCMD("wpctl set-volume @DEFAULT_AUDIO_SINK@ 15%+; kill -44 $(pidof dwmblocks)") },
-	{ MODKEY,			        XKB_KEY_BackSpace,   spawn,            {.v = (const char*[]){ "sysact", NULL } } },
-	{ MODKEY|WLR_MODIFIER_SHIFT,		XKB_KEY_BackSpace,   spawn,            {.v = (const char*[]){ "sysact", NULL } } },
-	{ MODKEY|WLR_MODIFIER_SHIFT,		XKB_KEY_q,           spawn,            {.v = (const char*[]){ "sysact", NULL } } },
-	{ MODKEY,			        XKB_KEY_w,           spawn,            {.v = (const char*[]){ BROWSER, NULL } } },
-	{ MODKEY|WLR_MODIFIER_SHIFT,		XKB_KEY_w,           spawn,            {.v = (const char*[]){ TERMINAL, "-e", "nmtui", NULL } } },
-	{ MODKEY,			        XKB_KEY_e,           spawn,            SHCMD(TERMINAL " -e neomutt ; pkill -RTMIN+12 dwmblocks") },
-	{ MODKEY|WLR_MODIFIER_SHIFT,		XKB_KEY_e,           spawn,            {.v = (const char*[]){ TERMINAL, "-e", "abook", NULL } } },
-	{ MODKEY,			        XKB_KEY_r,           spawn,            {.v = (const char*[]){ TERMINAL, "-e", "lfub", NULL } } },
-	{ MODKEY|WLR_MODIFIER_SHIFT,		XKB_KEY_r,           spawn,            {.v = (const char*[]){ TERMINAL, "-e", "htop", NULL } } },
-	{ MODKEY, 			        XKB_KEY_q,           killclient,       {0} },
+	{ MODKEY,		         	            XKB_KEY_minus,       spawn,            SHCMD("wpctl set-volume @DEFAULT_AUDIO_SINK@ 5%-; kill -44 $(pidof dwmblocks)") },
+	{ MODKEY|WLR_MODIFIER_SHIFT,		    XKB_KEY_minus,       spawn,            SHCMD("wpctl set-volume @DEFAULT_AUDIO_SINK@ 15%-; kill -44 $(pidof dwmblocks)") },
+	{ MODKEY,			                    XKB_KEY_equal,       spawn,            SHCMD("wpctl set-volume @DEFAULT_AUDIO_SINK@ 5%+; kill -44 $(pidof dwmblocks)") },
+	{ MODKEY|WLR_MODIFIER_SHIFT,		    XKB_KEY_equal,       spawn,            SHCMD("wpctl set-volume @DEFAULT_AUDIO_SINK@ 15%+; kill -44 $(pidof dwmblocks)") },
+	{ MODKEY,			                    XKB_KEY_BackSpace,   spawn,            {.v = (const char*[]){ "sysact", NULL } } },
+	{ MODKEY|WLR_MODIFIER_SHIFT,		    XKB_KEY_BackSpace,   spawn,            {.v = (const char*[]){ "sysact", NULL } } },
+	{ MODKEY|WLR_MODIFIER_SHIFT,		    XKB_KEY_q,           spawn,            {.v = (const char*[]){ "sysact", NULL } } },
+	{ MODKEY,			                    XKB_KEY_w,           spawn,            {.v = (const char*[]){ BROWSER, NULL } } },
+	{ MODKEY|WLR_MODIFIER_SHIFT,		    XKB_KEY_w,           spawn,            {.v = (const char*[]){ TERMINAL, "-e", "nmtui", NULL } } },
+	{ MODKEY,			                    XKB_KEY_e,           spawn,            SHCMD(TERMINAL " -e neomutt ; pkill -RTMIN+12 dwmblocks") },
+	{ MODKEY|WLR_MODIFIER_SHIFT,		    XKB_KEY_e,           spawn,            {.v = (const char*[]){ TERMINAL, "-e", "abook", NULL } } },
+	{ MODKEY,			                    XKB_KEY_r,           spawn,            {.v = (const char*[]){ TERMINAL, "-e", "lfub", NULL } } },
+	{ MODKEY|WLR_MODIFIER_SHIFT,		    XKB_KEY_r,           spawn,            {.v = (const char*[]){ TERMINAL, "-e", "htop", NULL } } },
+	{ MODKEY, 			                    XKB_KEY_q,           killclient,       {0} },
 
-	{ MODKEY,			        XKB_KEY_p,           spawn,            {.v = (const char*[]){ "mpc", "toggle", NULL } } },
-	{ MODKEY|WLR_MODIFIER_SHIFT,		XKB_KEY_p,           spawn,            SHCMD("mpc pause; pauseallmpv") },
-	{ MODKEY,			        XKB_KEY_bracketleft, spawn,            {.v = (const char*[]){ "mpc", "seek", "-10", NULL } } },
-	{ MODKEY|WLR_MODIFIER_SHIFT,		XKB_KEY_bracketleft, spawn,            {.v = (const char*[]){ "mpc", "seek", "-60", NULL } } },
-	{ MODKEY,			        XKB_KEY_bracketright,spawn,            {.v = (const char*[]){ "mpc", "seek", "+10", NULL } } },
-	{ MODKEY|WLR_MODIFIER_SHIFT,		XKB_KEY_bracketright,spawn,            {.v = (const char*[]){ "mpc", "seek", "+60", NULL } } },
-	{ MODKEY,			        XKB_KEY_backslash,   view,             {0} },
-	/* { MODKEY|WLR_MODIFIER_SHIFT,		XKB_KEY_backslash,   spawn,             SHCMD("") }, */
+	{ MODKEY,			                    XKB_KEY_p,           spawn,            {.v = (const char*[]){ "mpc", "toggle", NULL } } },
+	{ MODKEY|WLR_MODIFIER_SHIFT,		    XKB_KEY_p,           spawn,            SHCMD("mpc pause; pauseallmpv") },
+	{ MODKEY,			                    XKB_KEY_bracketleft, spawn,            {.v = (const char*[]){ "mpc", "seek", "-10", NULL } } },
+	{ MODKEY|WLR_MODIFIER_SHIFT,		    XKB_KEY_bracketleft, spawn,            {.v = (const char*[]){ "mpc", "seek", "-60", NULL } } },
+	{ MODKEY,			                    XKB_KEY_bracketright,spawn,            {.v = (const char*[]){ "mpc", "seek", "+10", NULL } } },
+	{ MODKEY|WLR_MODIFIER_SHIFT,		    XKB_KEY_bracketright,spawn,            {.v = (const char*[]){ "mpc", "seek", "+60", NULL } } },
+	{ MODKEY,			                    XKB_KEY_backslash,   view,             {0} },
+	/* { MODKEY|WLR_MODIFIER_SHIFT,		    XKB_KEY_backslash,   spawn,             SHCMD("") }, */
 
-	{ MODKEY,			        XKB_KEY_a,           togglegaps,       {0} },
-	{ MODKEY|WLR_MODIFIER_SHIFT,		XKB_KEY_a,           defaultgaps,      {0} },
-	{ MODKEY,			        XKB_KEY_s,           togglesticky,     {0} },
-	/* { MODKEY|WLR_MODIFIER_SHIFT,		XKB_KEY_s,           spawn,            SHCMD("") }, */
-	{ MODKEY|WLR_MODIFIER_SHIFT,		XKB_KEY_d,           spawn,            {.v = (const char*[]){ "passmenu", NULL } } },
-	{ MODKEY,			        XKB_KEY_f,           togglefullscr,    {0} },
-	{ MODKEY|WLR_MODIFIER_SHIFT,		XKB_KEY_f,           setlayout,        {.v = &layouts[8]} },
-	{ MODKEY,				XKB_KEY_g,           shiftview,        { .i = -1 } },
-	{ MODKEY|WLR_MODIFIER_SHIFT,		XKB_KEY_g,           shifttag,         { .i = -1 } },
-	{ MODKEY,				XKB_KEY_h,           setmfact,         {.f = -0.05} },
+	{ MODKEY,			                    XKB_KEY_a,           togglegaps,       {0} },
+	{ MODKEY|WLR_MODIFIER_SHIFT,		    XKB_KEY_a,           defaultgaps,      {0} },
+	{ MODKEY,			                    XKB_KEY_s,           togglesticky,     {0} },
+	/* { MODKEY|WLR_MODIFIER_SHIFT,		    XKB_KEY_s,           spawn,            SHCMD("") }, */
+	{ MODKEY|WLR_MODIFIER_SHIFT,		    XKB_KEY_d,           spawn,            {.v = (const char*[]){ "passmenu", NULL } } },
+	{ MODKEY,			                    XKB_KEY_f,           togglefullscreen,    {0} },
+	{ MODKEY|WLR_MODIFIER_SHIFT,		    XKB_KEY_f,           setlayout,        {.v = &layouts[8]} },
+	{ MODKEY,				                XKB_KEY_g,           shiftview,        { .i = -1 } },
+	{ MODKEY|WLR_MODIFIER_SHIFT,		    XKB_KEY_g,           shifttag,         { .i = -1 } },
+	{ MODKEY,				                XKB_KEY_h,           setmfact,         {.f = -0.05} },
 	/* J and K are automatically boundB_KEY above in STACKEYS */
-	{ MODKEY,			        XKB_KEY_l,           setmfact,         {.f = +0.05} },
-	{ MODKEY,			        XKB_KEY_semicolon,   shiftview,        { .i = 1 } },
-	{ MODKEY|WLR_MODIFIER_SHIFT,		XKB_KEY_semicolon,   shifttag,         { .i = 1 } },
-	{ MODKEY,			        XKB_KEY_apostrophe,  togglescratch,    {.ui = 1} },
-	/* { MODKEY|WLR_MODIFIER_SHIFT,		XKB_KEY_apostrophe,  spawn,            SHCMD("") }, */
-	{ MODKEY|WLR_MODIFIER_SHIFT,		XKB_KEY_apostrophe,  togglesmartgaps,  {0} },
-	{ MODKEY|WLR_MODIFIER_SHIFT,		XKB_KEY_Return,      togglescratch,    {.ui = 0} },
+	{ MODKEY,			                    XKB_KEY_l,           setmfact,         {.f = +0.05} },
+	{ MODKEY,			                    XKB_KEY_semicolon,   shiftview,        { .i = 1 } },
+	{ MODKEY|WLR_MODIFIER_SHIFT,		    XKB_KEY_semicolon,   shifttag,         { .i = 1 } },
+	{ MODKEY,			                    XKB_KEY_apostrophe,  togglescratch,    {.ui = 1} },
+	/* { MODKEY|WLR_MODIFIER_SHIFT,		    XKB_KEY_apostrophe,  spawn,            SHCMD("") }, */
+	{ MODKEY|WLR_MODIFIER_SHIFT,		    XKB_KEY_apostrophe,  togglesmartgaps,  {0} },
+	{ MODKEY|WLR_MODIFIER_SHIFT,		    XKB_KEY_Return,      togglescratch,    {.ui = 0} },
 
-	{ MODKEY,			        XKB_KEY_z,           incrgaps,         {.i = +3 } },
-	/* { MODKEY|WLR_MODIFIER_SHIFT,		XKB_KEY_z,           spawn,            SHCMD("") }, */
-	{ MODKEY,			        XKB_KEY_x,           incrgaps,         {.i = -3 } },
-	/* { MODKEY|WLR_MODIFIER_SHIFT,		XKB_KEY_x,           spawn,            SHCMD("") }, */
-	{ MODKEY,			        XKB_KEY_c,           spawn,            {.v = (const char*[]){ TERMINAL, "-e", "profanity", NULL } } },
-	/* { MODKEY|WLR_MODIFIER_SHIFT,		XKB_KEY_c,           spawn,            SHCMD("") }, */
+	{ MODKEY,			                    XKB_KEY_z,           incrgaps,         {.i = +3 } },
+	/* { MODKEY|WLR_MODIFIER_SHIFT,		    XKB_KEY_z,           spawn,            SHCMD("") }, */
+	{ MODKEY,			                    XKB_KEY_x,           incrgaps,         {.i = -3 } },
+	/* { MODKEY|WLR_MODIFIER_SHIFT,		    XKB_KEY_x,           spawn,            SHCMD("") }, */
+	{ MODKEY,			                    XKB_KEY_c,           spawn,            {.v = (const char*[]){ TERMINAL, "-e", "profanity", NULL } } },
+	/* { MODKEY|WLR_MODIFIER_SHIFT,		    XKB_KEY_c,           spawn,            SHCMD("") }, */
 	/* V is automatically bound above B_KEYin STACKKEYS */
-	{ MODKEY,				XKB_KEY_b,           togglebar,        {0} },
-	/* { MODKEY|WLR_MODIFIER_SHIFT,		XKB_KEY_b,           spawn,            SHCMD("") }, */
-	{ MODKEY,				XKB_KEY_n,           spawn,            {.v = (const char*[]){ TERMINAL, "-e", "nvim", "-c", "VimwikiIndex", NULL } } },
-	{ MODKEY|WLR_MODIFIER_SHIFT,		XKB_KEY_n,           spawn,            SHCMD(TERMINAL " -e newsboat ; pkill -RTMIN+6 dwmblocks") },
-	{ MODKEY,				XKB_KEY_m,          spawn,                  {.v = (const char*[]){ TERMINAL, "-e", "ncmpcpp", NULL } } },
-	{ MODKEY|WLR_MODIFIER_SHIFT,		XKB_KEY_m,          spawn,                  SHCMD("wpctl set-mute @DEFAULT_AUDIO_SINK@ toggle; kill -44 $(pidof dwmblocks)") },
-	{ MODKEY,				XKB_KEY_comma,      spawn,                  {.v = (const char*[]){ "mpc", "prev", NULL } } },
-	{ MODKEY|WLR_MODIFIER_SHIFT,		XKB_KEY_comma,      spawn,                  {.v = (const char*[]){ "mpc", "seek", "0%", NULL } } },
-	{ MODKEY,				XKB_KEY_period,     spawn,                  {.v = (const char*[]){ "mpc", "next", NULL } } },
-	{ MODKEY|WLR_MODIFIER_SHIFT,		XKB_KEY_period,     spawn,                  {.v = (const char*[]){ "mpc", "repeat", NULL } } },
+	{ MODKEY,				                XKB_KEY_b,           togglebar,        {0} },
+	/* { MODKEY|WLR_MODIFIER_SHIFT,		    XKB_KEY_b,           spawn,            SHCMD("") }, */
+	{ MODKEY,				                XKB_KEY_n,           spawn,            {.v = (const char*[]){ TERMINAL, "-e", "nvim", "-c", "VimwikiIndex", NULL } } },
+	{ MODKEY|WLR_MODIFIER_SHIFT,		    XKB_KEY_n,           spawn,            SHCMD(TERMINAL " -e newsboat ; pkill -RTMIN+6 dwmblocks") },
+	{ MODKEY,				                XKB_KEY_m,          spawn,                  {.v = (const char*[]){ TERMINAL, "-e", "ncmpcpp", NULL } } },
+	{ MODKEY|WLR_MODIFIER_SHIFT,		    XKB_KEY_m,          spawn,                  SHCMD("wpctl set-mute @DEFAULT_AUDIO_SINK@ toggle; kill -44 $(pidof dwmblocks)") },
+	{ MODKEY,				                XKB_KEY_comma,      spawn,                  {.v = (const char*[]){ "mpc", "prev", NULL } } },
+	{ MODKEY|WLR_MODIFIER_SHIFT,		    XKB_KEY_comma,      spawn,                  {.v = (const char*[]){ "mpc", "seek", "0%", NULL } } },
+	{ MODKEY,				                XKB_KEY_period,     spawn,                  {.v = (const char*[]){ "mpc", "next", NULL } } },
+	{ MODKEY|WLR_MODIFIER_SHIFT,		    XKB_KEY_period,     spawn,                  {.v = (const char*[]){ "mpc", "repeat", NULL } } },
 
-	{ MODKEY,				XKB_KEY_Left,       focusmon,               {.i = -1 } },
-	{ MODKEY|WLR_MODIFIER_SHIFT,		XKB_KEY_Left,       tagmon,                 {.i = -1 } },
-	{ MODKEY,				XKB_KEY_Right,      focusmon,               {.i = +1 } },
-	{ MODKEY|WLR_MODIFIER_SHIFT,		XKB_KEY_Right,      tagmon,                 {.i = +1 } },
+	{ MODKEY,				                XKB_KEY_Left,       focusmon,               {.i = -1 } },
+	{ MODKEY|WLR_MODIFIER_SHIFT,		    XKB_KEY_Left,       tagmon,                 {.i = -1 } },
+	{ MODKEY,				                XKB_KEY_Right,      focusmon,               {.i = +1 } },
+	{ MODKEY|WLR_MODIFIER_SHIFT,		    XKB_KEY_Right,      tagmon,                 {.i = +1 } },
 
-	{ MODKEY,				XKB_KEY_Page_Up,    shiftview,              { .i = -1 } },
-	{ MODKEY|WLR_MODIFIER_SHIFT,		XKB_KEY_Page_Up,    shifttag,               { .i = -1 } },
-	{ MODKEY,				XKB_KEY_Page_Down,  shiftview,              { .i = +1 } },
-	{ MODKEY|WLR_MODIFIER_SHIFT,		XKB_KEY_Page_Down,  shifttag,               { .i = +1 } },
-	{ MODKEY,				XKB_KEY_Insert,     spawn,                  SHCMD("xdotool type $(grep -v '^#' ~/.local/share/larbs/snippets | dmenu -i -l 50 | cut -d' ' -f1)") },
+	{ MODKEY,				                XKB_KEY_Page_Up,    shiftview,              { .i = -1 } },
+	{ MODKEY|WLR_MODIFIER_SHIFT,		    XKB_KEY_Page_Up,    shifttag,               { .i = -1 } },
+	{ MODKEY,				                XKB_KEY_Page_Down,  shiftview,              { .i = +1 } },
+	{ MODKEY|WLR_MODIFIER_SHIFT,		    XKB_KEY_Page_Down,  shifttag,               { .i = +1 } },
+	{ MODKEY,				                XKB_KEY_Insert,     spawn,                  SHCMD("xdotool type $(grep -v '^#' ~/.local/share/larbs/snippets | dmenu -i -l 50 | cut -d' ' -f1)") },
  
  	{ MODKEY,				XKB_KEY_F1,         spawn,                  SHCMD("groff -mom /usr/local/share/dwm/larbs.mom -Tpdf | zathura -") },
  	{ MODKEY,				XKB_KEY_F2,         spawn,                  {.v = (const char*[]){ "tutorialvids", NULL } } },
