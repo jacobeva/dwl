@@ -86,6 +86,7 @@ static const struct xkb_rule_names xkb_rules = {
 	.options = "ctrl:nocaps",
 	*/
 	.options = NULL,
+    .layout = "gb",
 };
 
 static const int repeat_rate = 25;
